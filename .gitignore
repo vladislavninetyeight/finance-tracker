@@ -1,0 +1,13 @@
+target/
+data/users.json
+data/wallets/
+*.iml
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.class
+.DS_Store
+out-test.json
+report.json
