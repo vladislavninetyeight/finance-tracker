@@ -1,5 +1,6 @@
 package budget.cli;
 
+import budget.infra.file.FileReportGateway;
 import budget.infra.file.UserFileGateway;
 import budget.infra.file.WalletFileGateway;
 
@@ -14,7 +15,8 @@ public final class Main {
         Path dataDir = Path.of("data");
         AppServices services = new AppServices(
                 new UserFileGateway(dataDir),
-                new WalletFileGateway(dataDir)
+                new WalletFileGateway(dataDir),
+                new FileReportGateway()
         );
         try (Scanner scanner = new Scanner(System.in)) {
             new CommandLoop(services).run(scanner);

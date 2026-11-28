@@ -12,7 +12,6 @@ import budget.core.dto.StatsOut;
 import budget.core.entity.OperationType;
 
 import java.math.BigDecimal;
-import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -196,14 +195,14 @@ public class CommandLoop {
     private void exportCmd(String[] parts) {
         requireLogin();
         InputValidator.requireArgs(parts, 3, "export json|csv <path>");
-        services.exportWallet.execute(session.getWallet(), parts[1], Path.of(parts[2]));
+        services.exportWallet.execute(session.getWallet(), parts[1], parts[2]);
         System.out.println("Экспорт выполнен: " + parts[2]);
     }
 
     private void importCmd(String[] parts) {
         requireLogin();
         InputValidator.requireArgs(parts, 3, "import json|csv <path>");
-        session.setWallet(services.importWallet.execute(session.getWallet(), parts[1], Path.of(parts[2])));
+        session.setWallet(services.importWallet.execute(session.getWallet(), parts[1], parts[2]));
         System.out.println("Импорт выполнен. Операций: " + session.getWallet().getOperations().size());
     }
 

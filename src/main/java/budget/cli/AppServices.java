@@ -1,5 +1,6 @@
 package budget.cli;
 
+import budget.core.contracts.ReportGateway;
 import budget.core.contracts.UserGateway;
 import budget.core.contracts.WalletGateway;
 import budget.core.service.BudgetAlertService;
@@ -27,7 +28,7 @@ public class AppServices {
     public final ExportWallet exportWallet;
     public final ImportWallet importWallet;
 
-    public AppServices(UserGateway userGateway, WalletGateway walletGateway) {
+    public AppServices(UserGateway userGateway, WalletGateway walletGateway, ReportGateway reportGateway) {
         PasswordHasher hasher = new PasswordHasher();
         BudgetAlertService alerts = new BudgetAlertService();
         this.registerUser = new RegisterUser(userGateway, walletGateway, hasher);
@@ -38,7 +39,7 @@ public class AppServices {
         this.renameCategory = new RenameCategory(walletGateway);
         this.setBudget = new SetBudget(walletGateway);
         this.getStats = new GetStats(alerts);
-        this.exportWallet = new ExportWallet();
-        this.importWallet = new ImportWallet(walletGateway);
+        this.exportWallet = new ExportWallet(reportGateway);
+        this.importWallet = new ImportWallet(reportGateway, walletGateway);
     }
 }
